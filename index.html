@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ᴀɴᴏɴʏᴍᴏᴜs · ɪᴠᴀsᴍs</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0b0b0f;
+            color: #aaffdd;
+            font-family: 'Orbitron', 'Segoe UI', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow-x: hidden;
+        }
+        .glow {
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, #00ffff08 0%, transparent 70%);
+            animation: rotate 60s linear infinite;
+            z-index: -1;
+        }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .container {
+            max-width: 900px;
+            padding: 40px 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+        }
+        .header {
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            font-size: 4rem;
+            letter-spacing: 15px;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px cyan;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        .header p {
+            font-size: 1.2rem;
+            color: #77ddff;
+            letter-spacing: 5px;
+            margin-top: -10px;
+            font-variant: small-caps;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        .stat-card {
+            background: rgba(0, 30, 40, 0.5);
+            border: 2px solid #0ff3;
+            border-radius: 30px;
+            padding: 30px 25px;
+            min-width: 200px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 0 40px #00ffff33;
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            border-color: cyan;
+            box-shadow: 0 0 60px cyan;
+            transform: translateY(-5px);
+        }
+        .stat-card .value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 30px cyan;
+        }
+        .stat-card .label {
+            font-size: 1rem;
+            letter-spacing: 3px;
+            color: #88ddff;
+            text-transform: lowercase;
+            font-variant: small-caps;
+        }
+        .logs-box {
+            background: rgba(0, 20, 30, 0.6);
+            border: 1px solid #0ff3;
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        .log-entry {
+            padding: 8px;
+            border-bottom: 1px solid #0ff3;
+            color: #bbffdd;
+        }
+        .log-entry .otp {
+            color: #ffaa00;
+            font-weight: bold;
+        }
+        .footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #446688;
+        }
+        .footer b {
+            color: #88ddff;
+            font-weight: 900;
+            text-transform: lowercase;
+            font-variant: small-caps;
+            font-size: 1.2rem;
+        }
+        .status {
+            color: #00ffaa;
+            margin: 15px 0;
+            font-size: 0.9rem;
+        }
+        .refresh-btn {
+            background: transparent;
+            border: 2px solid #0ff;
+            color: #0ff;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-family: 'Orbitron', monospace;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+        }
+        .refresh-btn:hover {
+            background: #0ff3;
+            box-shadow: 0 0 30px #0ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="glow"></div>
+    <div class="container">
+        <div class="header">
+            <h1>ᴀɴᴏɴʏᴍᴏᴜs</h1>
+            <p class="small-caps">ɪᴠᴀsᴍs ʟɪᴠᴇ ғᴇᴇᴅ</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="value" id="nodes">0</div>
+                <div class="label">ᴛᴏᴛᴀʟ ɴᴜᴍʙᴇʀs</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="logs">0</div>
+                <div class="label">ᴏᴛᴘs ғᴏᴜɴᴅ</div>
+            </div>
+        </div>
+
+        <button class="refresh-btn" id="refreshBtn">⟳ ғᴇᴛᴄʜ ʟɪᴠᴇ</button>
+        <div class="status" id="status">Ready</div>
+
+        <div class="logs-box" id="logsBox">
+            <div class="log-entry">⏳ Waiting for data...</div>
+        </div>
+
+        <div class="footer">
+            ᴘᴏᴡᴇʀᴇᴅ ʙʏ <b>ᴀɴᴏɴʏᴍᴏᴜs</b> | ɪᴠᴀsᴍs ʟɪᴠᴇ
+        </div>
+    </div>
+
+    <script>
+        // ========== YOUR IVASMS CREDENTIALS ==========
+        const EMAIL = "fucyt30@gmail.com";
+        const PASSWORD = "Vedxotp739π÷÷÷";
+        const BASE_URL = "https://www.ivasms.com";
+        
+        // Proxy to avoid CORS issues (use your own or this public one)
+        const CORS_PROXY = "https://corsproxy.io/?";
+        
+        let sessionCookies = "";
+        let nodes = new Set();
+        let otpList = [];
+        let seenIds = new Set();
+
+        // ========== LOGIN TO IVASMS ==========
+        async function loginAndFetch() {
+            document.getElementById('status').innerText = "🔑 Logging in...";
+            
+            try {
+                // 1. Get login page and CSRF token
+                const loginPageUrl = CORS_PROXY + encodeURIComponent(BASE_URL + "/login");
+                const loginRes = await fetch(loginPageUrl);
+                const loginHtml = await loginRes.text();
+                
+                // Extract CSRF token
+                const tokenMatch = loginHtml.match(/name="_token".*?value="([^"]+)"/);
+                if (!tokenMatch) throw new Error("CSRF token not found");
+                const csrfToken = tokenMatch[1];
+                
+                // Extract cookies from response
+                const cookieHeader = loginRes.headers.get('set-cookie') || '';
+                sessionCookies = cookieHeader.split(',').map(c => c.split(';')[0]).join('; ');
+                
+                // 2. Submit login form
+                const loginData = new URLSearchParams();
+                loginData.append('_token', csrfToken);
+                loginData.append('email', EMAIL);
+                loginData.append('password', PASSWORD);
+                loginData.append('remember', '1');
+                
+                const loginPostUrl = CORS_PROXY + encodeURIComponent(BASE_URL + "/login");
+                const loginPostRes = await fetch(loginPostUrl, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded',
+                        'Cookie': sessionCookies
+                    },
+                    body: loginData.toString()
+                });
+                
+                // Update cookies after login
+                const newCookie = loginPostRes.headers.get('set-cookie');
+                if (newCookie) {
+                    sessionCookies = newCookie.split(',').map(c => c.split(';')[0]).join('; ');
+                }
+                
+                document.getElementById('status').innerText = "✅ Login successful, fetching data...";
+                
+                // 3. Fetch SMS data
+                await fetchSmsData();
+                
+            } catch (error) {
+                document.getElementById('status').innerText = "❌ Error: " + error.message;
+                console.error(error);
+            }
+        }
+
+        // ========== FETCH SMS DATA ==========
+        async function fetchSmsData() {
+            try {
+                const params = new URLSearchParams({
+                    'app': 'WhatsApp',
+                    'draw': '1',
+                    'start': '0',
+                    'length': '100',
+                    '_': Date.now()
+                });
+                
+                const smsUrl = CORS_PROXY + encodeURIComponent(BASE_URL + "/portal/sms/test/sms?" + params.toString());
+                
+                const smsRes = await fetch(smsUrl, {
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest',
+                        'Cookie': sessionCookies
+                    }
+                });
+                
+                const data = await smsRes.json();
+                const messages = data.data || [];
+                
+                let newOtps = 0;
+                
+                messages.forEach(msg => {
+                    const number = msg.termination?.test_number || msg.test_number || '';
+                    const text = msg.messagedata || '';
+                    const msgId = msg.id || '';
+                    
+                    if (number) {
+                        nodes.add(number);
+                    }
+                    
+                    if (msgId && !seenIds.has(msgId)) {
+                        const otpMatch = text.match(/\b(\d{4,8})\b/);
+                        if (otpMatch) {
+                            otpList.unshift({
+                                number: number,
+                                otp: otpMatch[1],
+                                time: new Date().toLocaleTimeString(),
+                                msg: text.substring(0, 50)
+                            });
+                            newOtps++;
+                        }
+                        seenIds.add(msgId);
+                    }
+                });
+                
+                // Keep only last 50 OTPs
+                if (otpList.length > 50) {
+                    otpList = otpList.slice(0, 50);
+                }
+                
+                // Update UI
+                document.getElementById('nodes').innerText = nodes.size;
+                document.getElementById('logs').innerText = otpList.length;
+                
+                // Update logs display
+                const logsBox = document.getElementById('logsBox');
+                logsBox.innerHTML = '';
+                
+                if (otpList.length === 0) {
+                    logsBox.innerHTML = '<div class="log-entry">⏳ No OTPs yet</div>';
+                } else {
+                    otpList.forEach(entry => {
+                        const div = document.createElement('div');
+                        div.className = 'log-entry';
+                        div.innerHTML = `[${entry.time}] ${entry.number} → <span class="otp">${entry.otp}</span> <small>${entry.msg}</small>`;
+                        logsBox.appendChild(div);
+                    });
+                }
+                
+                document.getElementById('status').innerText = `✅ Updated at ${new Date().toLocaleTimeString()} (${newOtps} new)`;
+                
+            } catch (error) {
+                document.getElementById('status').innerText = "❌ Fetch error: " + error.message;
+                console.error(error);
+            }
+        }
+
+        // ========== AUTO REFRESH ==========
+        document.getElementById('refreshBtn').addEventListener('click', () => {
+            if (sessionCookies) {
+                fetchSmsData();
+            } else {
+                loginAndFetch();
+            }
+        });
+
+        // Initial login on page load
+        window.onload = () => {
+            loginAndFetch();
+            // Auto refresh every 45 seconds
+            setInterval(() => {
+                if (sessionCookies) {
+                    fetchSmsData();
+                } else {
+                    loginAndFetch();
+                }
+            }, 45000);
+        };
+    </script>
+</body>
+</html>
